@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeftRight, FilePlus2, FolderOpen, Home as HomeIcon, Folder as FileIcon, Plus, Settings as Gear, Sheet, NotepadText, Layers, Upload } from "lucide-react";
+import { ArrowLeftRight, FilePlus2, Folder, Home as HomeIcon, File as FileIcon, Plus, Settings as Gear, Sheet, NotepadText, Layers, Upload } from "lucide-react";
 import { create, getItem, load, patch, useItems, type Item } from "./lib/store";
 import { ACCEPT, baseName, extOf } from "./lib/formats";
 import { importFile } from "./lib/importers";
@@ -177,7 +177,7 @@ export function App() {
     { label: "Quick note", icon: <NotepadText size={17} />, run: () => newNote() },
     { label: "New spreadsheet", icon: <Sheet size={17} />, run: () => newSheet() },
     "sep",
-    { label: "Open a file…", icon: <FolderOpen size={17} />, run: pickFiles },
+    { label: "Open a file…", icon: <Folder size={17} />, run: pickFiles },
     { label: "Convert files…", icon: <ArrowLeftRight size={17} />, run: () => go("convert") },
   ]), [menu, newDoc, newNote, newSheet, pickFiles, go]);
 
@@ -374,7 +374,7 @@ export function App() {
                 ) : (
                   <>
                     <button aria-label="New" title="New" onClick={createMenu}><FilePlus2 /></button>
-                    <button aria-label="Open a file" title="Open a file" onClick={pickFiles}><FolderOpen /></button>
+                    <button aria-label="Open a file" title="Open a file" onClick={pickFiles}><Folder /></button>
                     <button className={view === "tools" ? "on" : ""} aria-label="PDF tools" title="PDF tools" aria-current={view === "tools" ? "page" : undefined} onClick={() => go("tools")}><Layers /></button>
                     <button className={view === "settings" ? "on" : ""} aria-label="Settings" title="Settings" aria-current={view === "settings" ? "page" : undefined} onClick={() => go("settings")}><Gear /></button>
                   </>

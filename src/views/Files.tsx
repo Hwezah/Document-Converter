@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CheckSquare, LayoutGrid, List, MoreHorizontal, Search, Trash2, Upload, X, Folder as FileIcon, Archive } from "lucide-react";
+import { CheckSquare, LayoutGrid, List, MoreHorizontal, Search, Trash2, Upload, X, File as FileIcon, Archive } from "lucide-react";
 import { useApp } from "../app";
 import { remove, useItems, getBlob, type Item } from "../lib/store";
 import { ago, familyOf, humanSize } from "../lib/formats";

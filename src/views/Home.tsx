@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeftRight, ArrowRight, FilePlus2, FolderOpen, NotepadText, Upload, Wrench, Sheet as SheetIcon, ScanLine } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, FilePlus2, Folder, NotepadText, Upload, Wrench, Sheet as SheetIcon, ScanLine } from "lucide-react";
 import { useApp } from "../app";
 import { useItems, type Item } from "../lib/store";
 import { DocCard, useItemActions } from "../ui/Cards";
@@ -46,7 +46,7 @@ export function Home() {
           <span><b>New document</b><small>Write, format, export anywhere</small></span>
         </button>
         <button className="qtile" onClick={app.pickFiles}>
-          <span className="ficon"><FolderOpen size={22} /></span>
+          <span className="ficon"><Folder size={22} /></span>
           <span><b>Open a file</b><small>From Downloads or anywhere</small></span>
         </button>
         <button className="qtile fill orange" onClick={() => app.go("convert")}>

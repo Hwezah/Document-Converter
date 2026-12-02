@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  ArrowLeft, ArrowRight, Camera, Download, FilePen, FileStack, Hash, ImagePlus, Info, Folder as FileIcon, LayoutGrid, RotateCcw, RotateCw, Scissors, Stamp, Trash2, Upload, X, Images,
+  ArrowLeft, ArrowRight, Camera, Download, FilePen, FileStack, Hash, ImagePlus, Info, File as FileIcon, LayoutGrid, RotateCcw, RotateCw, Scissors, Stamp, Trash2, Upload, X, Images,
 } from "lucide-react";
 import { useApp } from "../app";
 import { create, getBlob, useItems, type Item } from "../lib/store";
