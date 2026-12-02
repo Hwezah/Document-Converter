@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowRight, Check, Download, FolderInput, Layers, RotateCcw, Trash2, Upload, X, AlertTriangle, File as FileIcon } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Check, Download, FolderInput, Layers, RotateCcw, Trash2, Upload, X, AlertTriangle, Folder as FileIcon } from "lucide-react";
 import { useApp } from "../app";
 import { ACCEPT, extOf, familyOf, fmt, humanSize, targetsFor } from "../lib/formats";
 import { convertFile } from "../lib/convert";

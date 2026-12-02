@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeftRight, FilePlus2, FolderOpen, Home as HomeIcon, File as FileIcon, Plus, Settings as Gear, Sheet, NotepadText, Layers, Upload } from "lucide-react";
+import { ArrowLeftRight, FilePlus2, FolderOpen, Home as HomeIcon, Folder as FileIcon, Plus, Settings as Gear, Sheet, NotepadText, Layers, Upload } from "lucide-react";
 import { create, getItem, load, patch, useItems, type Item } from "./lib/store";
 import { ACCEPT, baseName, extOf } from "./lib/formats";
 import { importFile } from "./lib/importers";
