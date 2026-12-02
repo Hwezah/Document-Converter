@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeftRight, ArrowRight, FilePlus2, FolderOpen, StickyNote, Upload, Wrench, Sheet as SheetIcon, ScanLine } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, FilePlus2, FolderOpen, NotepadText, Upload, Wrench, Sheet as SheetIcon, ScanLine } from "lucide-react";
 import { useApp } from "../app";
 import { useItems, type Item } from "../lib/store";
 import { DocCard, useItemActions } from "../ui/Cards";
@@ -54,7 +54,7 @@ export function Home() {
           <span><b>Convert</b><small>PDF, Word, Markdown, Excel…</small></span>
         </button>
         <button className="qtile fill green" onClick={() => app.newNote()}>
-          <span className="ficon"><StickyNote size={22} /></span>
+          <span className="ficon"><NotepadText size={22} /></span>
           <span><b>Quick note</b><small>Jot it down, sort it later</small></span>
         </button>
       </div>
@@ -109,7 +109,7 @@ export function Home() {
           ))}
         </div>
       ) : (
-        <Empty icon={<StickyNote size={28} />} tone="green" title="No notes yet" body="Ideas, lists, things to remember. Colour them, pin them, tick them off.">
+        <Empty icon={<NotepadText size={28} />} tone="green" title="No notes yet" body="Ideas, lists, things to remember. Colour them, pin them, tick them off.">
           <button className="btn green" onClick={() => app.newNote()}>Take a note</button>
         </Empty>
       )}

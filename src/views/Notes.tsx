@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EditorContent } from "@tiptap/react";
-import { Download, FileText, ListChecks, Pin, PinOff, Plus, Search, StickyNote, Trash2, Tag, X } from "lucide-react";
+import { Download, FileText, ListChecks, Pin, PinOff, Plus, Search, NotepadText, Trash2, Tag, X } from "lucide-react";
 import { useApp } from "../app";
 import { create, getItem, patch, remove, restore, useItems, type Item, type Tint } from "../lib/store";
 import { ago } from "../lib/formats";
@@ -72,7 +72,7 @@ export function Notes() {
       <h1 className="display" style={{ marginTop: 4 }}>Jot it down</h1>
 
       <form className="capture row" onSubmit={(e) => (e.preventDefault(), quickAdd())}>
-        <StickyNote size={19} style={{ marginLeft: 10, color: "var(--green)", flex: "none" }} />
+        <NotepadText size={19} style={{ marginLeft: 10, color: "var(--green)", flex: "none" }} />
         <input placeholder="Take a note…" value={capture} onChange={(e) => setCapture(e.target.value)} aria-label="Take a note" />
         <button type="button" className="btn sm icon ghost" title="New checklist (comma-separated items)" aria-label="New checklist" onClick={() => quickAdd(true)}><ListChecks size={18} /></button>
         <button type="submit" className="btn sm green" aria-label="Add note"><Plus size={16} /> Add</button>
@@ -101,7 +101,7 @@ export function Notes() {
       )}
 
       {!shown.length ? (
-        <Empty icon={<StickyNote size={28} />} tone="green" title={notes.length ? "No notes match" : "Your notes live here"} body={notes.length ? "Try another word or colour." : "Type above and press Enter. Checklists, colours, pins and tags make them easy to find again."} />
+        <Empty icon={<NotepadText size={28} />} tone="green" title={notes.length ? "No notes match" : "Your notes live here"} body={notes.length ? "Try another word or colour." : "Type above and press Enter. Checklists, colours, pins and tags make them easy to find again."} />
       ) : (
         <>
           {pinned.length > 0 && (

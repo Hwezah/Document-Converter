@@ -1,6 +1,6 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { FileText, Image as ImageIcon, NotebookPen, Sheet, StickyNote } from "lucide-react";
+import { FileText, Image as ImageIcon, NotebookPen, Sheet, NotepadText } from "lucide-react";
 import { fmt } from "../lib/formats";
 import type { Item } from "../lib/store";
 
@@ -205,7 +205,7 @@ export function FileBadge({ ext, size = "" }: { ext: string; size?: "" | "sm" })
 export function ItemIcon({ item, size = "" }: { item: Item; size?: "" | "sm" }) {
   if (item.kind === "file" && item.ext) return <FileBadge ext={item.ext} size={size} />;
   const [tone, icon] =
-    item.kind === "note" ? ["green", <StickyNote key="n" />] :
+    item.kind === "note" ? ["green", <NotepadText key="n" />] :
     item.kind === "sheet" ? ["green", <Sheet key="s" />] :
     item.kind === "doc" ? ["red", <FileText key="d" />] :
     ["orange", <ImageIcon key="i" />];

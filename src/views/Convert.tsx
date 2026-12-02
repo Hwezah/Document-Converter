@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowRight, Check, Download, FolderInput, Layers, RotateCcw, Trash2, Upload, X, AlertTriangle, Library } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Check, Download, FolderInput, Layers, RotateCcw, Trash2, Upload, X, AlertTriangle, File as FileIcon } from "lucide-react";
 import { useApp } from "../app";
 import { ACCEPT, extOf, familyOf, fmt, humanSize, targetsFor } from "../lib/formats";
 import { convertFile } from "../lib/convert";
@@ -202,7 +202,7 @@ export function Convert() {
           <div className="row wrap mt" style={{ justifyContent: "flex-end" }}>
             {done.length > 0 && (
               <>
-                <button className="btn" onClick={toLibrary}><Library size={16} /> Keep in library</button>
+                <button className="btn" onClick={toLibrary}><FileIcon size={16} /> Keep in library</button>
                 <button className="btn green" onClick={downloadAll}><FolderInput size={16} /> Download {done.length > 1 ? `all (${done.length}) as ZIP` : "result"}</button>
               </>
             )}

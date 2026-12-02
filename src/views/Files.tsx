@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CheckSquare, LayoutGrid, List, MoreHorizontal, Search, Trash2, Upload, X, Library, Archive } from "lucide-react";
+import { CheckSquare, LayoutGrid, List, MoreHorizontal, Search, Trash2, Upload, X, File as FileIcon, Archive } from "lucide-react";
 import { useApp } from "../app";
 import { remove, useItems, getBlob, type Item } from "../lib/store";
 import { ago, familyOf, humanSize } from "../lib/formats";
@@ -144,7 +144,7 @@ export function Files() {
           filter === "trash" ? (
             <Empty icon={<Trash2 size={28} />} tone="orange" title="Trash is empty" body="Deleted files wait here for 30 days." />
           ) : (
-            <Empty icon={<Library size={28} />} title={q ? "Nothing matches" : "Nothing here yet"} body={q ? "Try another word." : "Open a file from your Downloads, or create something new."}>
+            <Empty icon={<FileIcon size={28} />} title={q ? "Nothing matches" : "Nothing here yet"} body={q ? "Try another word." : "Open a file from your Downloads, or create something new."}>
               {!q && <button className="btn red" onClick={app.pickFiles}><Upload size={16} /> Open a file</button>}
             </Empty>
           )

@@ -179,10 +179,10 @@ a { color: inherit; }
     width: 56px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 14px;
     background: none; color: var(--faint); transition: background-color .18s, color .18s;
   }
-  .tabbar button svg { width: 22px; height: 22px; stroke-width: 1.8; transition: transform .12s var(--ease); }
+  .tabbar button svg { width: 23px; height: 23px; stroke-width: 1.5; transition: transform .12s var(--ease); }
   .tabbar button:active svg { transform: scale(0.88); }
   .tabbar button.on { color: var(--text); background-color: color-mix(in srgb, var(--text) 7%, transparent); }
-  .tabbar button.on svg { stroke-width: 2.2; }
+  .tabbar button.on svg { stroke-width: 1.9; }
   .hero { font-size: 28px; line-height: 32px; }
   .display { font-size: 24px; line-height: 30px; }
 }
@@ -617,8 +617,8 @@ a { color: inherit; }
 :root.android #root { padding-top: 6px; box-sizing: border-box; }
 
 /* Settings: quiet greys only; colour is kept for the accent choice and for danger. */
-.set-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; color: var(--muted); }
-.set-ico svg { width: 18px; height: 18px; }
+.set-ico { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--plain); color: var(--muted); }
+.set-ico svg { width: 19px; height: 19px; }
 .card .btn.danger { color: var(--danger); }
 
 /* The update strip, along the top of the app. */
@@ -636,3 +636,22 @@ a { color: inherit; }
 
 /* Full screen in the Android app: no system bar under the dock. */
 :root.android .tabbar { bottom: 10px; }
+
+/* ---------- Icons: one family, big and thin ----------
+   Sizes live here, not in the markup, so every icon in a given place matches. */
+svg.lucide { stroke-width: 1.5; flex: none; }
+.btn svg { width: 20px; height: 20px; }
+.btn.sm svg { width: 18px; height: 18px; }
+.btn.icon { width: 44px; height: 44px; }
+.btn.sm.icon { width: 40px; height: 40px; }
+.btn.icon svg { width: 24px; height: 24px; }
+.btn.sm.icon svg { width: 22px; height: 22px; }
+.chip svg { width: 16px; height: 16px; }
+.navbtn svg { width: 20px; height: 20px; }
+.menu button svg { width: 19px; height: 19px; }
+.search svg { width: 19px; height: 19px; }
+.ficon svg, .ficon.sm svg { stroke-width: 1.6; }
+.empty .ficon svg, .ficon.lg svg { width: 30px; height: 30px; stroke-width: 1.4; }
+
+/* Letters in round and square badges: trim to the caps so they sit dead centre. */
+.ficon > span, .badge { line-height: 1; text-box: trim-both cap alphabetic; }

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeftRight, FilePlus2, FolderOpen, Home as HomeIcon, Library, Plus, Settings as Gear, Sheet, StickyNote, Layers, Upload, X } from "lucide-react";
+import { ArrowLeftRight, FilePlus2, FolderOpen, Home as HomeIcon, File as FileIcon, Plus, Settings as Gear, Sheet, NotepadText, Layers, Upload, X } from "lucide-react";
 import { create, getItem, load, patch, useItems, type Item } from "./lib/store";
 import { ACCEPT, baseName, extOf } from "./lib/formats";
 import { importFile } from "./lib/importers";
@@ -39,8 +39,8 @@ export const useApp = () => useContext(Ctx);
 
 const NAV: { id: View; label: string; icon: ReactNode }[] = [
   { id: "home", label: "Home", icon: <HomeIcon size={19} /> },
-  { id: "files", label: "Library", icon: <Library size={19} /> },
-  { id: "notes", label: "Notes", icon: <StickyNote size={19} /> },
+  { id: "files", label: "Library", icon: <FileIcon size={19} /> },
+  { id: "notes", label: "Notes", icon: <NotepadText size={19} /> },
   { id: "convert", label: "Convert", icon: <ArrowLeftRight size={19} /> },
   { id: "tools", label: "PDF tools", icon: <Layers size={19} /> },
   { id: "settings", label: "Settings", icon: <Gear size={19} /> },
@@ -138,7 +138,7 @@ export function App() {
 
   const createMenu = useCallback((e: React.MouseEvent) => menu.open(e, [
     { label: "New document", icon: <FilePlus2 size={17} />, run: () => newDoc() },
-    { label: "Quick note", icon: <StickyNote size={17} />, run: () => newNote() },
+    { label: "Quick note", icon: <NotepadText size={17} />, run: () => newNote() },
     { label: "New spreadsheet", icon: <Sheet size={17} />, run: () => newSheet() },
     "sep",
     { label: "Open a file…", icon: <FolderOpen size={17} />, run: pickFiles },
