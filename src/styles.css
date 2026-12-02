@@ -622,9 +622,30 @@ a { color: inherit; }
 .card .btn.danger { color: var(--danger); }
 
 /* The update strip, along the top of the app. */
-.update-strip { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; z-index: 20; font-size: 13.5px; animation: rise .3s var(--spring); }
-.update-strip .udot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; }
-.update-strip .meta { font-size: 13px; }
+.update-bar {
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 10px 8px 16px; z-index: 20;
+  background-color: #0E0E0E; background-image: var(--grain); background-size: var(--grain-size, 192px); font-size: 13.5px; animation: urise .3s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+:root[data-theme="light"] .update-bar { background-color: var(--surface2); }
+@keyframes urise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+.update-bar .umark { width: 14px; height: 14px; flex: none; display: grid; place-items: center; }
+.update-bar .umark .spin { width: 13px; height: 13px; border-width: 1.6px; border-color: transparent; border-top-color: var(--muted); border-right-color: var(--muted); }
+.update-bar .udot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+:root[data-theme="light"] .update-bar .udot { background: #1E8E3E; }
+.update-bar .udot.bad, :root[data-theme="light"] .update-bar .udot.bad { background: #781317; }
+.update-bar .uline { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.update-bar .uline b { font-weight: 600; color: var(--text); }
+.update-bar .udetail { color: var(--muted); font-size: 13px; white-space: pre; }
+.update-bar .ubtn {
+  height: 34px; padding: 0 13px; border: 0; border-radius: 10px; flex: none; font-size: 13.5px; font-weight: 600; color: #fff;
+  background-color: color-mix(in srgb, var(--accent), #000 12%); background-image: var(--grain); background-size: var(--grain-size, 192px); transition: background-color .15s;
+}
+.update-bar .ubtn:active { background-color: color-mix(in srgb, var(--accent), #000 28%); }
+.update-bar .uclose { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); }
+.update-bar .uclose:active { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.update-bar .uprog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform-origin: left; transition: transform .4s; }
+.update-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in srgb, var(--text) 8%, transparent); pointer-events: none; }
+.update-bar:not(:has(.uprog))::after { display: none; }
 
 /* Phones and the Android app: scroll without a visible scrollbar. */
 @media (max-width: 860px) {
@@ -655,3 +676,5 @@ svg.lucide { stroke-width: 1.5; flex: none; }
 
 /* Letters in round and square badges: trim to the caps so they sit dead centre. */
 .ficon > span, .badge { line-height: 1; text-box: trim-both cap alphabetic; }
+/* Inside the app the bar reaches right up to the status bar, over the little gap below it. */
+:root.android .update-bar { margin-top: -6px; padding-top: 14px; }

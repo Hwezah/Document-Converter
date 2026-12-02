@@ -186,6 +186,11 @@ class MainActivity : AppCompatActivity() {
         ticker.removeCallbacks(tick)
     }
 
+    override fun onStop() {
+        super.onStop()
+        updater.pause()
+    }
+
     /** Status and navigation bars in the page's colour, with icons that read on it. */
     private fun setDark(dark: Boolean) {
         val color = if (dark) 0xFF0A0A0A.toInt() else 0xFFF6F2EE.toInt()

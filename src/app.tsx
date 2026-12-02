@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeftRight, FilePlus2, FolderOpen, Home as HomeIcon, File as FileIcon, Plus, Settings as Gear, Sheet, NotepadText, Layers, Upload, X } from "lucide-react";
+import { ArrowLeftRight, FilePlus2, FolderOpen, Home as HomeIcon, File as FileIcon, Plus, Settings as Gear, Sheet, NotepadText, Layers, Upload } from "lucide-react";
 import { create, getItem, load, patch, useItems, type Item } from "./lib/store";
 import { ACCEPT, baseName, extOf } from "./lib/formats";
 import { importFile } from "./lib/importers";
@@ -46,6 +46,42 @@ const NAV: { id: View; label: string; icon: ReactNode }[] = [
   { id: "settings", label: "Settings", icon: <Gear size={19} /> },
 ];
 
+type Update = { state: "downloading" | "ready" | "installing" | "permission" | "failed"; name: string; summary: string; pct: number; message: string };
+
+/**
+ * The strip along the top when a newer build is out: it downloads on its own (spinner and a thin progress
+ * line), then "Update ready" with Install. It also installs by itself as soon as Folio is left.
+ */
+function UpdateBar({ u, onHide }: { u: Update; onHide: () => void }) {
+  const about = [u.name, u.summary].filter(Boolean).join(" — ");
+  const [head, detail] = {
+    downloading: ["Downloading update…", about],
+    ready: ["Update ready", about],
+    installing: ["Installing…", "confirm Android's prompt"],
+    permission: ["Allow installs", "let Folio install updates, then tap Install"],
+    failed: ["Update failed", u.message],
+  }[u.state];
+  const action = u.state === "ready" || u.state === "permission" || u.state === "installing" ? "Install" : u.state === "failed" ? "Retry" : null;
+  return (
+    <div className="update-bar" role="status">
+      <span className="umark">
+        {u.state === "ready" ? <span className="udot" /> : u.state === "failed" || u.state === "permission" ? <span className="udot bad" /> : <Spinner />}
+      </span>
+      <span className="uline">
+        <b>{head}</b>
+        {detail && <span className="udetail">{"  ·  "}{detail}</span>}
+      </span>
+      {action && <button className="ubtn" onClick={() => native?.installUpdate()}>{action}</button>}
+      {u.state !== "installing" && (
+        <button className="uclose" aria-label="Hide the update" onClick={onHide}>
+          <svg viewBox="0 0 12 12" width="12" height="12"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
+        </button>
+      )}
+      {u.state === "downloading" && u.pct >= 0 && <span className="uprog" style={{ transform: `scaleX(${u.pct / 100})` }} />}
+    </div>
+  );
+}
+
 export function App() {
   const items = useItems();
   const toast = useToast();
@@ -54,7 +90,7 @@ export function App() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [update, setUpdate] = useState<{ state: "downloading" | "ready"; name: string; summary: string } | null>(null);
+  const [update, setUpdate] = useState<Update | null>(null);
   const [hideUpdate, setHideUpdate] = useState(false);
   const convertQueue = useRef<File[]>([]);
   const picker = useRef<HTMLInputElement>(null);
@@ -175,11 +211,11 @@ export function App() {
       if (native) {
         const w = window as unknown as { folioReceive?: unknown; folioReceiveText?: unknown; folioUpdate?: unknown };
         // The app found a new build: show the strip (and again if it was hidden for an older one).
-        w.folioUpdate = (u: { state: string; name: string; summary: string }) => {
+        w.folioUpdate = (u: Omit<Update, "state"> & { state: Update["state"] | "none" }) => {
           if (u.state === "none") return setUpdate(null);
           setUpdate((prev) => {
-            if (prev?.name !== u.name || u.state === "ready") setHideUpdate(false);
-            return u as { state: "downloading" | "ready"; name: string; summary: string };
+            if (prev?.name !== u.name || u.state !== prev?.state && u.state !== "downloading") setHideUpdate(false);
+            return u as Update;
           });
         };
         w.folioReceive = (list: { name: string; type: string; data: string }[]) => openFiles(list.map((f) => fromBase64(f.data, f.name, f.type)));
@@ -320,17 +356,7 @@ export function App() {
         </nav>
 
         <main className="main">
-          {update && !hideUpdate && (
-            <div className="update-strip glass" role="status">
-              {update.state === "downloading" ? <Spinner /> : <span className="udot" />}
-              <span className="grow clip">
-                <b>{update.state === "ready" ? "Update ready" : "Downloading update…"}</b>
-                <span className="meta"> · {update.name}{update.summary ? ` — ${update.summary}` : ""}</span>
-              </span>
-              {update.state === "ready" && <button className="btn sm red" onClick={() => native?.installUpdate()}>Install</button>}
-              <button className="btn sm icon ghost" aria-label="Hide" onClick={() => setHideUpdate(true)}><X size={16} /></button>
-            </div>
-          )}
+          {update && !hideUpdate && <UpdateBar u={update} onHide={() => setHideUpdate(true)} />}
           {content}
         </main>
 
