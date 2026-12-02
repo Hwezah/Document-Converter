@@ -139,16 +139,19 @@ class MainActivity : AppCompatActivity() {
             addView(web, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         }
         // Immersive: the status and navigation bars are hidden (a swipe from the edge shows them for a moment).
-        // The page still keeps clear of the notch and the keyboard, and nothing else.
+        // The page runs right up to the top edge, around the camera, with no gap; it only keeps clear
+        // of a notch at the sides (in landscape) and of the keyboard.
         if (android.os.Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
-                layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                layoutInDisplayCutoutMode =
+                    if (android.os.Build.VERSION.SDK_INT >= 30) android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                    else android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            v.setPadding(cutout.left, cutout.top, cutout.right, ime.bottom)
+            v.setPadding(cutout.left, 0, cutout.right, ime.bottom)
             WindowInsetsCompat.CONSUMED
         }
         setContentView(root)

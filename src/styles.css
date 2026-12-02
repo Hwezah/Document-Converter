@@ -613,8 +613,6 @@ a { color: inherit; }
 /* A picked card in Select mode. */
 .picked > .doc { background-color: var(--accent-soft); }
 
-/* Inside the Android app: a little room under the notch / status bar. */
-:root.android #root { padding-top: 6px; box-sizing: border-box; }
 
 /* Settings: quiet greys only; colour is kept for the accent choice and for danger. */
 .set-ico { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--plain); color: var(--muted); }
@@ -676,5 +674,3 @@ svg.lucide { stroke-width: 1.5; flex: none; }
 
 /* Letters in round and square badges: trim to the caps so they sit dead centre. */
 .ficon > span, .badge { line-height: 1; text-box: trim-both cap alphabetic; }
-/* Inside the app the bar reaches right up to the status bar, over the little gap below it. */
-:root.android .update-bar { margin-top: -6px; padding-top: 14px; }
