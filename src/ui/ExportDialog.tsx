@@ -57,7 +57,7 @@ export function ExportDialog({ item, onClose }: { item: Item; onClose: () => voi
           );
         })}
       </div>
-      <div className="row mt-lg" style={{ justifyContent: "flex-end" }}>
+      <div className="row mt-lg" style={{ justifyContent: "space-between" }}>
         {busy && (
           <span className="row meta grow">
             <Spinner /> {busy}…
@@ -65,10 +65,10 @@ export function ExportDialog({ item, onClose }: { item: Item; onClose: () => voi
         )}
         {canShare && (
           <button className="btn" disabled={!!busy} onClick={() => run(true)}>
-            <Share2 size={17} /> Share
+            <Share2 size={17} /> Share .{sel}
           </button>
         )}
-        <button className="btn orange" disabled={!!busy} onClick={() => run(false)}>
+        <button className="btn orange" style={{ marginLeft: "auto" }} disabled={!!busy} onClick={() => run(false)}>
           <Download size={17} /> Download .{sel}
         </button>
       </div>
